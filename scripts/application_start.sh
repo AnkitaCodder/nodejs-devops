@@ -5,10 +5,12 @@ echo "===== Starting Application ====="
 
 cd /home/ubuntu/nodejs-devops
 
-# Start the application if it doesn't exist, otherwise restart it
-pm2 startOrRestart ecosystem.config.js
+if pm2 describe hello-node > /dev/null; then
+    pm2 restart hello-node
+else
+    pm2 start app.js --name hello-node
+fi
 
-# Save the PM2 process list
 pm2 save
 
 echo "Application started successfully."
